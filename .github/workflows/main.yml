@@ -1,0 +1,26 @@
+name: 10 Posts Pakistan News Bot
+
+on:
+  schedule:
+    - cron: '*/15 * * * *'
+  workflow_dispatch:
+
+jobs:
+  run-bot:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Code download karein
+        uses: actions/checkout@v4
+
+      - name: Python setup karein
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.10'
+
+      - name: Zaroori tools install karein
+        run: |
+          pip install playwright feedparser google-genai
+          playwright install chromium
+
+      - name: Bot chalayein
+        run: python bot.py
